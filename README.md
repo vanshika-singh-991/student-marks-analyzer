@@ -1,28 +1,66 @@
-# Day 01 — Student Marks Analyzer 📊
+# Day 01 — Student Marks Analyzer (Node.js Rewrite)
 
-Pandas, Matplotlib aur Seaborn se student marks ka complete analysis.
+A rewrite of my Day 1 Student Marks Analyzer project in Node.js + HTML/CSS/JS.
+The original version was built in Python with Pandas, Matplotlib and Seaborn.
+This version does the same analysis with plain Node.js — no external
+dependencies — and presents the results as an HTML report with inline SVG
+charts instead of PNG images.
 
-## Kya karta hai
-- CSV se marks load karta hai
-- Har student ka total, average aur Pass/Fail nikaalta hai
-- Subject-wise average batata hai
-- Top 3 students aur pass rate print karta hai
-- 2 charts banata hai: subject-wise average (bar) aur marks distribution (histogram + boxplot)
+## What it does
 
-## Run karo
+- Loads marks from a CSV file
+- Calculates each student's total, average and Pass/Fail result
+- Calculates subject-wise averages
+- Prints the top 3 students and the pass rate
+- Builds an HTML report (`report.html`) with three SVG charts:
+  subject-wise averages (bar chart), marks distribution (histogram),
+  and Pass vs Fail marks spread (boxplot)
+- Writes the full per-student results to `results.csv`
+
+## How to run
+
+No installation needed — plain Node.js, no npm packages required.
+
 ```bash
-pip install -r requirements.txt
-python student_marks_analyzer.py
+node student_marks_analyzer.js
 ```
 
 ## Output
-- `subject_average.png` — har subject ka average
-- `marks_distribution.png` — average marks ka distribution aur Pass vs Fail spread
-- `results.csv` — total, average aur result ke saath poora data
 
-## Seekha kya
-- `pd.read_csv`, `groupby` jaisi aggregation, `apply` se custom column
-- Matplotlib bar chart, Seaborn `histplot` aur `boxplot`
-- Analysis ko charts ke saath present karna
+- `results.csv` — complete data with total, average and result for each student
+- `report.html` — full report with the summary statistics, three SVG charts
+  and the results table
 
-Day 1 of my daily Python / Data Science projects 🚀
+## Results
+
+Analysis of 10 students across 4 subjects (Maths, Python, English, Science).
+
+**Subject-wise averages**
+
+| Subject | Average |
+|---------|---------|
+| Maths   | 70.0    |
+| Python  | 71.1    |
+| English | 69.0    |
+| Science | 70.1    |
+
+**Overall statistics**
+
+- Overall average: 70.05
+- Topper: Sneha — 91.25
+- Top 3 students: Sneha (91.25), Meera (88.75), Asha (85.75)
+- Pass rate: 90.0% — 9 of 10 students passed
+- Lowest average: Vikram — 38.75 (Fail, the only student below the 40 pass mark)
+- Average marks range: 38.75 to 91.25
+
+These results are identical to the original Python version — the same data,
+the same statistics, a new stack.
+
+## What I learned
+
+- Reading and parsing CSV files with Node.js (`fs`, no libraries)
+- Computing aggregates — totals, averages, pass rates, percentiles — in plain JavaScript
+- Drawing bar charts, histograms and boxplots as inline SVG in HTML
+- Rewriting a working project in a different stack while keeping the output identical
+
+Day 1 of my daily projects, rewritten in Node.js + HTML/CSS/JS.

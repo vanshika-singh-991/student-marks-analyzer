@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks Analyzer — Report</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; color: #222; background: #fafafa; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; border-bottom: 2px solid #4C72B0; padding-bottom: 6px; }
+  p.subtitle { color: #555; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px; text-align: center; }
+  .card .value { font-size: 26px; font-weight: bold; color: #4C72B0; }
+  .card .label { font-size: 13px; color: #666; margin-top: 4px; }
+  .chart { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: center; }
+  th { background: #4C72B0; color: #fff; }
+  td:first-child { text-align: left; font-weight: bold; }
+  .pass { color: #2e7d32; font-weight: bold; }
+  .fail { color: #c62828; font-weight: bold; }
+  ol { line-height: 1.7; }
+  footer { margin-top: 32px; color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Student Marks Analyzer</h1>
+  <p class="subtitle">Analysis of 10 students across 4 subjects (Maths, Python, English, Science). Rewritten in Node.js + HTML/CSS/JS — the same analysis as the original Python version.</p>
+
+  <div class="stats">
+    <div class="card"><div class="value">10</div><div class="label">Students</div></div>
+    <div class="card"><div class="value">70.05</div><div class="label">Overall Average</div></div>
+    <div class="card"><div class="value">Sneha</div><div class="label">Topper (91.25)</div></div>
+    <div class="card"><div class="value">90.0%</div><div class="label">Pass Rate (9 of 10)</div></div>
+  </div>
+
+  <h2>Subject-wise Averages</h2>
+  <p>Maths 70.0 &middot; Python 71.1 &middot; English 69.0 &middot; Science 70.1</p>
+  <div class="chart">
+    <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="Bar chart of subject-wise average marks">
+    <text x="320" y="22" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Subject-wise Average Marks</text>
+    <line x1="50" y1="310" x2="620" y2="310" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="314" text-anchor="end" font-size="12" fill="#666">0</text><line x1="50" y1="242.5" x2="620" y2="242.5" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="246.5" text-anchor="end" font-size="12" fill="#666">25</text><line x1="50" y1="175" x2="620" y2="175" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="179" text-anchor="end" font-size="12" fill="#666">50</text><line x1="50" y1="107.5" x2="620" y2="107.5" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="111.5" text-anchor="end" font-size="12" fill="#666">75</text><line x1="50" y1="40" x2="620" y2="40" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="12" fill="#666">100</text>
+    <rect x="85.3" y="121.0" width="72" height="189.0" fill="#4C72B0" rx="4"/><text x="121.3" y="113.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">70.0</text><text x="121.3" y="334.0" text-anchor="middle" font-size="14" fill="#222">Maths</text><rect x="227.8" y="118.0" width="72" height="192.0" fill="#DD8452" rx="4"/><text x="263.8" y="110.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">71.1</text><text x="263.8" y="334.0" text-anchor="middle" font-size="14" fill="#222">Python</text><rect x="370.3" y="123.7" width="72" height="186.3" fill="#55A868" rx="4"/><text x="406.3" y="115.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">69.0</text><text x="406.3" y="334.0" text-anchor="middle" font-size="14" fill="#222">English</text><rect x="512.8" y="120.7" width="72" height="189.3" fill="#C44E52" rx="4"/><text x="548.8" y="112.7" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">70.1</text><text x="548.8" y="334.0" text-anchor="middle" font-size="14" fill="#222">Science</text>
+    <text x="16" y="175" text-anchor="middle" font-size="13" fill="#666" transform="rotate(-90 16 175)">Average Marks</text>
+  </svg>
+  </div>
+
+  <h2>Marks Distribution</h2>
+  <p>Average marks range from 38.75 to 91.25. The histogram below uses 8 bins.</p>
+  <div class="chart">
+    <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="Histogram of average marks across 8 bins">
+    <text x="320" y="22" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Distribution of Average Marks</text>
+    <line x1="50" y1="304" x2="620" y2="304" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="308" text-anchor="end" font-size="12" fill="#666">0</text><line x1="50" y1="216" x2="620" y2="216" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="220" text-anchor="end" font-size="12" fill="#666">1</text><line x1="50" y1="128" x2="620" y2="128" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="132" text-anchor="end" font-size="12" fill="#666">2</text><line x1="50" y1="40" x2="620" y2="40" stroke="#e0e0e0" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="12" fill="#666">3</text>
+    <rect x="54.0" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="85.6" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="85.6" y="324.0" text-anchor="middle" font-size="11" fill="#444">38.75–45.31</text><rect x="125.3" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="156.9" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="156.9" y="324.0" text-anchor="middle" font-size="11" fill="#444">45.31–51.88</text><rect x="196.5" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="228.1" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="228.1" y="324.0" text-anchor="middle" font-size="11" fill="#444">51.88–58.44</text><rect x="267.8" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="299.4" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="299.4" y="324.0" text-anchor="middle" font-size="11" fill="#444">58.44–65.0</text><rect x="339.0" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="370.6" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="370.6" y="324.0" text-anchor="middle" font-size="11" fill="#444">65.0–71.56</text><rect x="410.3" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="441.9" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="441.9" y="324.0" text-anchor="middle" font-size="11" fill="#444">71.56–78.13</text><rect x="481.5" y="216.0" width="63.3" height="88.0" fill="#4C72B0" rx="3"/><text x="513.1" y="208.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1</text><text x="513.1" y="324.0" text-anchor="middle" font-size="11" fill="#444">78.13–84.69</text><rect x="552.8" y="40.0" width="63.3" height="264.0" fill="#4C72B0" rx="3"/><text x="584.4" y="32.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">3</text><text x="584.4" y="324.0" text-anchor="middle" font-size="11" fill="#444">84.69–91.25</text>
+    <text x="335" y="352" text-anchor="middle" font-size="13" fill="#666">Average Marks (8 bins)</text>
+  </svg>
+  </div>
+  <div class="chart">
+    <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Boxplot of average marks for Pass and Fail students">
+    <text x="320" y="22" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Pass vs Fail — Marks Spread</text>
+    <line x1="60" y1="40" x2="60" y2="250" stroke="#e0e0e0" stroke-width="1"/><text x="60" y="286" text-anchor="middle" font-size="12" fill="#666">0</text><line x1="197.5" y1="40" x2="197.5" y2="250" stroke="#e0e0e0" stroke-width="1"/><text x="197.5" y="286" text-anchor="middle" font-size="12" fill="#666">25</text><line x1="335" y1="40" x2="335" y2="250" stroke="#e0e0e0" stroke-width="1"/><text x="335" y="286" text-anchor="middle" font-size="12" fill="#666">50</text><line x1="472.5" y1="40" x2="472.5" y2="250" stroke="#e0e0e0" stroke-width="1"/><text x="472.5" y="286" text-anchor="middle" font-size="12" fill="#666">75</text><line x1="610" y1="40" x2="610" y2="250" stroke="#e0e0e0" stroke-width="1"/><text x="610" y="286" text-anchor="middle" font-size="12" fill="#666">100</text>
+    <line x1="335.0" y1="92.5" x2="396.9" y2="92.5" stroke="#55A868" stroke-width="2"/><line x1="531.6" y1="92.5" x2="561.9" y2="92.5" stroke="#55A868" stroke-width="2"/><line x1="335.0" y1="66.5" x2="335.0" y2="118.5" stroke="#55A868" stroke-width="2"/><line x1="561.9" y1="66.5" x2="561.9" y2="118.5" stroke="#55A868" stroke-width="2"/><rect x="396.9" y="66.5" width="134.8" height="52" fill="#55A868" fill-opacity="0.35" stroke="#55A868" stroke-width="2"/><line x1="475.3" y1="66.5" x2="475.3" y2="118.5" stroke="#55A868" stroke-width="3"/><text x="48" y="97.5" text-anchor="end" font-size="14" font-weight="bold" fill="#222">Pass (n=9)</text><text x="335.0" y="138.5" text-anchor="middle" font-size="11" fill="#555">min 50.0</text><text x="475.3" y="58.5" text-anchor="middle" font-size="11" fill="#555">median 75.5</text><text x="561.9" y="138.5" text-anchor="middle" font-size="11" fill="#555">max 91.25</text><line x1="273.1" y1="171.5" x2="273.1" y2="223.5" stroke="#C44E52" stroke-width="4"/><circle cx="273.1" cy="197.5" r="6" fill="#C44E52"/><text x="48" y="202.5" text-anchor="end" font-size="14" font-weight="bold" fill="#222">Fail (n=1)</text><text x="273.1" y="243.5" text-anchor="middle" font-size="11" fill="#555">min 38.75</text><text x="273.1" y="163.5" text-anchor="middle" font-size="11" fill="#555">median 38.75</text><text x="273.1" y="243.5" text-anchor="middle" font-size="11" fill="#555">max 38.75</text>
+  </svg>
+  </div>
+
+  <h2>Top 3 Students</h2>
+  <ol>
+        <li><strong>1. Sneha</strong> — average 91.25</li>
+        <li><strong>2. Meera</strong> — average 88.75</li>
+        <li><strong>3. Asha</strong> — average 85.75</li>
+  </ol>
+
+  <h2>Full Results</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Maths</th><th>Python</th><th>English</th><th>Science</th><th>Total</th><th>Average</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Asha</td><td>85</td><td>92</td><td>78</td><td>88</td><td>343</td><td>85.75</td><td class="pass">Pass</td></tr>
+      <tr><td>Rahul</td><td>72</td><td>68</td><td>75</td><td>70</td><td>285</td><td>71.25</td><td class="pass">Pass</td></tr>
+      <tr><td>Meera</td><td>90</td><td>88</td><td>92</td><td>85</td><td>355</td><td>88.75</td><td class="pass">Pass</td></tr>
+      <tr><td>Arjun</td><td>45</td><td>52</td><td>48</td><td>55</td><td>200</td><td>50.0</td><td class="pass">Pass</td></tr>
+      <tr><td>Priya</td><td>78</td><td>81</td><td>69</td><td>74</td><td>302</td><td>75.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Karan</td><td>60</td><td>58</td><td>62</td><td>65</td><td>245</td><td>61.25</td><td class="pass">Pass</td></tr>
+      <tr><td>Sneha</td><td>95</td><td>90</td><td>88</td><td>92</td><td>365</td><td>91.25</td><td class="pass">Pass</td></tr>
+      <tr><td>Vikram</td><td>38</td><td>42</td><td>35</td><td>40</td><td>155</td><td>38.75</td><td class="fail">Fail</td></tr>
+      <tr><td>Ananya</td><td>82</td><td>79</td><td>85</td><td>80</td><td>326</td><td>81.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Rohan</td><td>55</td><td>61</td><td>58</td><td>52</td><td>226</td><td>56.5</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table>
+
+  <footer>Generated by student_marks_analyzer.js (Node.js, no external dependencies). Source data: data/student_marks.csv. Full results: results.csv.</footer>
+</body>
+</html>
